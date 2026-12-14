@@ -71,7 +71,7 @@ body{
 .gate-contact a{color:var(--blue2);font-size:11px;text-decoration:none;font-family:var(--font-m);}
 .gate-foot{text-align:center;margin-top:14px;font-family:var(--font-m);font-size:9px;color:var(--muted);line-height:1.5;}
 
-/* Header & Seamless Infinite Ticker */
+/* Header */
 .hdr{
   display:flex;justify-content:space-between;align-items:center;
   padding:12px 16px;
@@ -96,44 +96,19 @@ body{
 .hdr-btn.logout{background:linear-gradient(180deg, rgba(239,68,68,.2) 0%, rgba(239,68,68,.1) 100%);border-color:rgba(239,68,68,.35);}
 
 .ticker{
-  overflow:hidden;
-  background:#0a0f1a;
-  border-bottom:1px solid var(--border);
-  padding:8px 0;
-  box-shadow:inset 0 2px 8px rgba(0,0,0,.6);
-  position:relative;
+  overflow:hidden;background:#0a0f1a;border-bottom:1px solid var(--border);
+  padding:8px 0;box-shadow:inset 0 2px 8px rgba(0,0,0,.6);position:relative;
 }
-.ticker-track{
-  display:flex;
-  width:max-content;
-  will-change:transform;
-  animation:tickerMove 28s linear infinite;
-}
-.ticker-group{
-  display:flex;
-  align-items:center;
-  flex-shrink:0;
-}
-@keyframes tickerMove{
-  0%{transform:translate3d(0,0,0);}
-  100%{transform:translate3d(-50%,0,0);}
-}
-.t-item{
-  font-family:var(--font-m);
-  font-size:11px;
-  display:inline-flex;
-  gap:6px;
-  align-items:center;
-  margin-right:26px;
-  white-space:nowrap;
-  flex-shrink:0;
-}
+.ticker-track{display:flex;width:max-content;will-change:transform;animation:tickerMove 28s linear infinite;}
+.ticker-group{display:flex;align-items:center;flex-shrink:0;}
+@keyframes tickerMove{0%{transform:translate3d(0,0,0);}100%{transform:translate3d(-50%,0,0);}}
+.t-item{font-family:var(--font-m);font-size:11px;display:inline-flex;gap:6px;align-items:center;margin-right:26px;white-space:nowrap;flex-shrink:0;}
 .t-sym{color:var(--muted);}
 .t-val{color:var(--white);font-weight:700;}
 .t-up{color:var(--green);font-weight:700;}
 .t-dn{color:var(--red);font-weight:700;}
 
-/* Pages & Cards */
+/* Pages */
 .main{padding:14px 14px 18px;max-width:980px;margin:0 auto;}
 .page{display:none;animation:pageRise .24s cubic-bezier(.22,1,.36,1);}
 .page.active{display:block;}
@@ -150,7 +125,7 @@ body{
 .price-card{
   background:linear-gradient(155deg, rgba(22,32,52,.95) 0%, var(--bg2) 60%, rgba(10,15,26,.98) 100%);
   border:1px solid var(--border);border-radius:16px;padding:15px;position:relative;
-  box-shadow:var(--depth-card);transform-style:preserve-3d;transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  box-shadow:var(--depth-card);transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .price-card:hover{transform:translateY(-3px);box-shadow:var(--depth-elev);border-color:var(--border2);}
 .pc-label{font-family:var(--font-m);font-size:10px;color:var(--muted);letter-spacing:.8px;}
@@ -199,7 +174,7 @@ body{
   box-shadow:0 4px 12px rgba(0,0,0,.45);
 }
 
-/* Mode & Filters */
+/* Mode */
 .mode-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
 .mode-btn{
   padding:10px 8px;min-height:42px;border-radius:12px;border:1px solid var(--border);
@@ -224,12 +199,12 @@ body{
 .filter-pill:active{transform:translateY(1px);}
 .filter-pill.active{background:linear-gradient(180deg, var(--blue) 0%, var(--blue3) 100%);border-color:var(--blue2);color:var(--white);font-weight:700;box-shadow:0 6px 14px rgba(29,78,216,.45);}
 
-/* Signal Cards (3D HUD) */
+/* Signal Cards */
 .sig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
 .sig-card{
   background:linear-gradient(160deg, rgba(22,32,52,.96) 0%, var(--bg2) 55%, rgba(9,13,22,.99) 100%);
   border:1px solid var(--border);border-radius:18px;padding:15px;
-  box-shadow:var(--depth-card);transform-style:preserve-3d;
+  box-shadow:var(--depth-card);
   transition:transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s ease, border-color .22s ease;
 }
 .sig-card:hover{transform:translateY(-4px);box-shadow:var(--depth-elev);border-color:var(--border2);}
@@ -347,11 +322,49 @@ body{
 .hi-lvl b{font-family:var(--font-m);font-size:10px;}
 .hi-time{font-family:var(--font-m);font-size:9px;color:var(--muted);margin-top:6px;text-align:right;}
 
-/* Chart (Live TradingView Only) */
-.chart-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:var(--depth-card);}
-.chart-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-family:var(--font-m);font-size:11px;border-bottom:1px solid var(--border);gap:8px;flex-wrap:wrap;}
-.chart-body{height:320px;width:100%;}
-@media(min-width:640px){.chart-body{height:360px;}}
+/* ==================================================================
+   CHART — DIPERBESAR PENUH (full height & full width)
+   ================================================================== */
+#pageChart{padding-bottom:0;}
+#pageChart .sec-label{margin-bottom:10px;}
+.chart-wrap{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:12px;
+  box-shadow:var(--depth-card);
+  display:flex;
+  flex-direction:column;
+}
+.chart-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 14px;
+  font-family:var(--font-m);font-size:12px;font-weight:700;
+  letter-spacing:1px;
+  color:var(--blue2);
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg, rgba(20,29,48,.85) 0%, rgba(10,15,26,.6) 100%);
+  gap:8px;flex-wrap:wrap;
+  flex-shrink:0;
+}
+/* Container chart: tinggi penuh mengisi viewport minus header+ticker+nav+label */
+.chart-body{
+  width:100%;
+  height:calc(100vh - 250px);
+  min-height:520px;
+  max-height:1000px;
+  position:relative;
+  background:#080b12;
+  overflow:hidden;
+}
+.chart-body iframe{width:100%!important;height:100%!important;display:block;border:0;}
+@media(min-width:640px){
+  .chart-body{height:calc(100vh - 235px);min-height:600px;}
+}
+@media(min-width:1024px){
+  .chart-body{height:calc(100vh - 220px);min-height:680px;}
+}
 
 /* Risk */
 .risk-card{background:linear-gradient(160deg, rgba(22,32,52,.95) 0%, var(--bg2) 100%);border:1px solid var(--border);border-radius:16px;padding:16px;max-width:440px;box-shadow:var(--depth-card);}
@@ -371,7 +384,7 @@ body{
 .risk-res-box span{display:block;font-family:var(--font-m);font-size:9px;color:var(--muted);}
 .risk-res-box b{font-family:var(--font-m);font-size:15px;color:var(--blue2);}
 
-/* Bottom Nav (7 items, Android Touch & Safe-Area Ready) */
+/* Bottom Nav */
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;
   background:linear-gradient(180deg, rgba(18,26,43,.97) 0%, rgba(10,15,26,.99) 100%);
@@ -432,7 +445,7 @@ body{
     <div class="brand-mark"><img src="images/metapro2.png" alt="MetaPro Logo" onerror="this.style.display='none'"></div>
     <div class="gate-logo">METAPRO</div>
     <div class="gate-tagline">PROFESIONAL MARKET ANALYS</div>
-    <div class="gate-tagline" style="margin-bottom:16px;opacity:.75;">Version 2.1.0</div>
+    <div class="gate-tagline" style="margin-bottom:16px;opacity:.75;">Version 2.1.2</div>
     <div class="gate-tabs">
       <button class="gate-tab active" id="tabLogin" onclick="showLoginForm()">LOGIN</button>
       <button class="gate-tab" id="tabRegister" onclick="showRegisterForm()">DAFTAR</button>
@@ -482,17 +495,13 @@ body{
       <div class="ticker-group">
         <div class="t-item"><span class="t-sym">DATE</span><span class="t-val" id="t-date">-</span></div>
         <div class="t-item"><span class="t-sym">XAUUSD</span><span class="t-val" id="t-xau">-</span></div>
-        <div class="t-item"><span class="t-sym">BTCUSD</span><span class="t-val" id="t-btc">-</span></div>
         <div class="t-item"><span class="t-sym">XAU SIGNAL</span><span class="t-up" id="t-sig-xau">-</span></div>
-        <div class="t-item"><span class="t-sym">BTC SIGNAL</span><span class="t-up" id="t-sig-btc">-</span></div>
         <div class="t-item"><span class="t-sym">CLOCK</span><span class="t-val" id="t-clock">-</span></div>
       </div>
       <div class="ticker-group" aria-hidden="true">
         <div class="t-item"><span class="t-sym">DATE</span><span class="t-val" id="t-date2">-</span></div>
         <div class="t-item"><span class="t-sym">XAUUSD</span><span class="t-val" id="t-xau2">-</span></div>
-        <div class="t-item"><span class="t-sym">BTCUSD</span><span class="t-val" id="t-btc2">-</span></div>
         <div class="t-item"><span class="t-sym">XAU SIGNAL</span><span class="t-up" id="t-sig-xau2">-</span></div>
-        <div class="t-item"><span class="t-sym">BTC SIGNAL</span><span class="t-up" id="t-sig-btc2">-</span></div>
         <div class="t-item"><span class="t-sym">CLOCK</span><span class="t-val" id="t-clock2">-</span></div>
       </div>
     </div>
@@ -503,7 +512,6 @@ body{
       <div class="live-badge">LIVE MARKET</div>
       <div class="price-grid">
         <div class="price-card"><div class="pc-label">XAU / USD</div><div class="pc-icon">Au</div><div class="pc-price" id="pc-xau">-</div><div class="pc-pct" id="pc-xau-pct">-</div></div>
-        <div class="price-card"><div class="pc-label">BTC / USD</div><div class="pc-icon" style="color:#f7931a;">₿</div><div class="pc-price" id="pc-btc">-</div><div class="pc-pct" id="pc-btc-pct">-</div></div>
       </div>
       <div class="sec-label">STATUS & REFRESH</div>
       <div class="status-row">
@@ -514,7 +522,7 @@ body{
         <h3>👋 Selamat Datang di METAPRO</h3>
         <p style="color:var(--blue2);font-family:var(--font-m);font-size:9px;letter-spacing:2px;margin-bottom:10px;">AUTOMATIC ANALYS · PRECISION · DISCIPLINE</p>
         <p><b style="color:var(--white);">Metapro hadir dengan satu visi :</b> menjadi partner analisa pasar yang <b style="color:var(--blue2);">presisi, transparan, dan terukur.</b></p>
-        <p><b style="color:var(--white);">Misi kami :</b> membekali setiap trader dengan <b style="color:var(--green);">struktur pasar yang jelas, manajemen risiko yang disiplin</b>, <b style="color:var(--green);">konfluensi multi-faktor </b>, dan <b style="color:var(--green);">konfluensi multi-timeframe</b> - agar Anda tidak trading berdasarkan tebakan, tapi berdasarkan <i>analys</i> yang terukur.</p>
+        <p><b style="color:var(--white);">Misi kami :</b> membekali setiap trader dengan <b style="color:var(--green);">struktur pasar yang jelas, manajemen risiko yang disiplin</b>, <b style="color:var(--green);">konfluensi multi-faktor</b>, dan <b style="color:var(--green);">konfluensi multi-timeframe</b> - agar Anda tidak trading berdasarkan tebakan, tapi berdasarkan <i>analys</i> yang terukur.</p>
         <p style="font-family:var(--font-m);font-size:10px;color:var(--muted);border-top:1px dashed var(--border2);padding-top:10px;margin-top:10px;">⚠️ <b style="color:var(--red);">TRADE WITH YOUR OWN RISK</b> - Bukan nasihat keuangan - Tetap gunakan <b style="color:var(--blue2);">money management</b> yang tepat.</p>
       </div>
     </div>
@@ -538,7 +546,6 @@ body{
       <div class="filter-row">
         <button class="filter-pill active" data-pair="all" onclick="setPairFilter('all')">SEMUA PAIR</button>
         <button class="filter-pill" data-pair="XAU/USD" onclick="setPairFilter('XAU/USD')">XAUUSD</button>
-        <button class="filter-pill" data-pair="BTC/USD" onclick="setPairFilter('BTC/USD')">BTCUSD</button>
       </div>
       <div class="filter-row">
         <button class="filter-pill active" data-tf="all" onclick="setTfFilter('all')">SEMUA TF</button>
@@ -563,8 +570,10 @@ body{
 
     <div id="pageChart" class="page">
       <div class="sec-label">LIVE CHART</div>
-      <div class="chart-wrap"><div class="chart-head"><span>XAUUSD</span><span>M15</span></div><div id="tv_chart_xau" class="chart-body"></div></div>
-      <div class="chart-wrap"><div class="chart-head"><span>BTCUSD</span><span>M15</span></div><div id="tv_chart_btc" class="chart-body"></div></div>
+      <div class="chart-wrap">
+        <div class="chart-head"><span>XAUUSD</span><span>M15</span></div>
+        <div id="tv_chart_xau" class="chart-body"></div>
+      </div>
     </div>
 
     <div id="pageRisk" class="page">
@@ -588,7 +597,7 @@ body{
         <h3>Profil Anda</h3>
         <p>Username : <span id="infoUsername" style="color:var(--blue2);font-weight:bold;">-</span></p>
         <p>Status : <span style="color:var(--green);">Active</span></p>
-        <p>Version : <span style="color:var(--silver);">2.1.0</span></p>
+        <p>Version : <span style="color:var(--silver);">2.1.2</span></p>
         <button class="btn-logout" onclick="logout()">KELUAR (LOGOUT)</button>
       </div>
     </div>
@@ -627,6 +636,7 @@ body{
   </div>
 </div>
 
+<script src="https://s3.tradingview.com/tv.js"></script>
 <script>
 const SB_URL = 'https://exvjpyrafehlhclxgsxh.supabase.co';
 const SB_KEY = 'sb_publishable_0_o8f1tvKKcwJwEXvWstDA_UAU7eJTn';
@@ -648,7 +658,6 @@ let tfFilter = 'all';
 let allResults = {};
 let fundamentalResult = null;
 let isFetching = false;
-let countdownInterval = null;
 let nextEventTimerInterval = null;
 let adminAutoRefreshInterval = null;
 let autoRefreshInterval = null;
@@ -658,41 +667,16 @@ const REFRESH_INTERVAL = 15 * 60 * 1000;
 let refreshCountdown = REFRESH_INTERVAL;
 
 const PAIRS = [
-  { symbol: 'XAU/USD', label: 'XAUUSD', shortLabel: 'XAU', pipSize: 0.1, point: 0.01, decimals: 2 },
-  { symbol: 'BTC/USD', label: 'BTCUSD', shortLabel: 'BTC', pipSize: 10,  point: 0.01, decimals: 2 }
+  { symbol: 'XAU/USD', label: 'XAUUSD', shortLabel: 'XAU', pipSize: 0.1, point: 0.01, decimals: 2 }
 ];
 
 const TIMEFRAMES = [
-  {
-    interval: '5min', label: 'M5', tvResolution: '5', type: 'scalping',
-    outputsize: 300, minCandles: 60, htfRef: '1h', htfLabel: 'H1',
-    zoneWin: 16, zoneMult: 0.42, zoneShiftAtr: 0.0,
-    minSlPips: 25, maxSlPips: 60,
-    slBufferAtr: 0.45, minSlAtr: 0.90, maxSlAtr: 2.20,
-    tp1RR: 1.5, tp2RR: 2.6
-  },
-  {
-    interval: '15min', label: 'M15', tvResolution: '15', type: 'intraday',
-    outputsize: 300, minCandles: 60, htfRef: '1h', htfLabel: 'H1',
-    zoneWin: 34, zoneMult: 0.80, zoneShiftAtr: 0.35,
-    minSlPips: 55, maxSlPips: 140,
-    slBufferAtr: 1.15, minSlAtr: 1.75, maxSlAtr: 4.50,
-    tp1RR: 1.85, tp2RR: 3.40
-  },
-  {
-    interval: '4h', label: 'H4', tvResolution: '240', type: 'swing',
-    outputsize: 300, minCandles: 60, htfRef: '1day', htfLabel: 'D1',
-    zoneWin: 45, zoneMult: 1.05, zoneShiftAtr: 0.50,
-    minSlPips: 110, maxSlPips: 300,
-    slBufferAtr: 1.40, minSlAtr: 2.20, maxSlAtr: 5.50,
-    tp1RR: 2.0, tp2RR: 3.80
-  }
+  { interval: '5min', label: 'M5', tvResolution: '5', type: 'scalping', outputsize: 300, minCandles: 60, htfRef: '1h', htfLabel: 'H1', zoneWin: 16, zoneMult: 0.42, zoneShiftAtr: 0.0, minSlPips: 25, maxSlPips: 60, slBufferAtr: 0.45, minSlAtr: 0.90, maxSlAtr: 2.20, tp1RR: 1.5, tp2RR: 2.6 },
+  { interval: '15min', label: 'M15', tvResolution: '15', type: 'intraday', outputsize: 300, minCandles: 60, htfRef: '1h', htfLabel: 'H1', zoneWin: 34, zoneMult: 0.80, zoneShiftAtr: 0.35, minSlPips: 55, maxSlPips: 140, slBufferAtr: 1.15, minSlAtr: 1.75, maxSlAtr: 4.50, tp1RR: 1.85, tp2RR: 3.40 },
+  { interval: '4h', label: 'H4', tvResolution: '240', type: 'swing', outputsize: 300, minCandles: 60, htfRef: '1day', htfLabel: 'D1', zoneWin: 45, zoneMult: 1.05, zoneShiftAtr: 0.50, minSlPips: 110, maxSlPips: 300, slBufferAtr: 1.40, minSlAtr: 2.20, maxSlAtr: 5.50, tp1RR: 2.0, tp2RR: 3.80 }
 ];
 
-const METAPRO_CONFIG = {
-  swingLookback: 24,
-  atrLength: 14
-};
+const METAPRO_CONFIG = { swingLookback: 24, atrLength: 14 };
 
 const US_COUNTRY_CODES = new Set(['US','USD','USA','UNITED STATES','UNITED_STATES','UNITEDSTATES','AMERICA']);
 const CALENDAR_API = 'https://biquote.io/api/calendar';
@@ -700,9 +684,7 @@ let calendarCache = { data: null, timestamp: 0, endpoint: null };
 const CALENDAR_CACHE_TTL = 5 * 60 * 1000;
 
 function formatFullDateID(d = new Date()){
-  return d.toLocaleDateString('id-ID', {
-    weekday: 'long', day: '2-digit', month: 'short', year: 'numeric'
-  });
+  return d.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 function updateTickerDate(){
@@ -716,14 +698,10 @@ function updateHistoryDateBanner(){
   const cEl = $('histClockWIB');
   const now = new Date();
   if(dEl){
-    dEl.textContent = now.toLocaleDateString('id-ID', {
-      weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
-    });
+    dEl.textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
   }
   if(cEl){
-    cEl.textContent = now.toLocaleTimeString('id-ID', {
-      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-    }) + ' WIB';
+    cEl.textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) + ' WIB';
   }
 }
 
@@ -740,9 +718,7 @@ function goPage(pageId){
     updateHistoryDateBanner();
     renderHistory();
   }
-  if(pageId === 'pageChart'){
-    initCharts();
-  }
+  if(pageId === 'pageChart'){ initCharts(); }
 }
 
 function $(id){ return document.getElementById(id); }
@@ -757,7 +733,6 @@ function getTodayKey(){
 function loadHistory(){ try{ return JSON.parse(localStorage.getItem(HISTORY_KEY)||'{}'); }catch(e){ return {}; } }
 function saveHistory(h){ try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); }catch(e){} }
 
-/* Reset seluruh history saat hari berganti */
 function resetHistoryIfNewDay(){
   const today = getTodayKey();
   const h = loadHistory();
@@ -779,10 +754,6 @@ function getTodayHistory(){
   const t = getTodayKey();
   if(!h[t] || typeof h[t] !== 'object') h[t] = {};
   return { hist: h, today: t };
-}
-
-function cleanupHistory(){
-  resetHistoryIfNewDay();
 }
 
 function histKey(pair, interval){ return `${pair}::${interval}`; }
@@ -809,8 +780,6 @@ function recordSignal(pair, tf, analysis, lastCandleTime){
   saveHistory(hist);
 }
 
-/* Evaluasi hanya untuk signal yang benar-benar sudah menyentuh TP1 (WIN) atau SL (LOSS).
- * Signal yang belum menyentuh TP1/SL tetap berstatus 'OPEN' dan tidak masuk TP Hit / SL Hit. */
 function evaluateSignals(candles, pair, tf){
   if(!Array.isArray(candles) || candles.length === 0) return;
   const { hist, today } = getTodayHistory();
@@ -820,41 +789,15 @@ function evaluateSignals(candles, pair, tf){
   let updated = false;
   for(const sig of sigs){
     if(sig.status !== 'OPEN') continue;
-    const after = Number.isFinite(sig.candleTime)
-      ? candles.filter(c => c.time >= sig.candleTime)
-      : candles.slice(-1);
+    const after = Number.isFinite(sig.candleTime) ? candles.filter(c => c.time >= sig.candleTime) : candles.slice(-1);
     if(after.length === 0) continue;
     for(const candle of after){
       if(sig.direction === 'BUY'){
-        if(candle.high >= sig.tp1){
-          sig.status = 'WIN';
-          sig.closedAt = candle.time;
-          sig.closedPrice = sig.tp1;
-          updated = true;
-          break;
-        }
-        if(candle.low <= sig.stopLoss){
-          sig.status = 'LOSS';
-          sig.closedAt = candle.time;
-          sig.closedPrice = sig.stopLoss;
-          updated = true;
-          break;
-        }
+        if(candle.high >= sig.tp1){ sig.status = 'WIN'; sig.closedAt = candle.time; sig.closedPrice = sig.tp1; updated = true; break; }
+        if(candle.low <= sig.stopLoss){ sig.status = 'LOSS'; sig.closedAt = candle.time; sig.closedPrice = sig.stopLoss; updated = true; break; }
       } else {
-        if(candle.low <= sig.tp1){
-          sig.status = 'WIN';
-          sig.closedAt = candle.time;
-          sig.closedPrice = sig.tp1;
-          updated = true;
-          break;
-        }
-        if(candle.high >= sig.stopLoss){
-          sig.status = 'LOSS';
-          sig.closedAt = candle.time;
-          sig.closedPrice = sig.stopLoss;
-          updated = true;
-          break;
-        }
+        if(candle.low <= sig.tp1){ sig.status = 'WIN'; sig.closedAt = candle.time; sig.closedPrice = sig.tp1; updated = true; break; }
+        if(candle.high >= sig.stopLoss){ sig.status = 'LOSS'; sig.closedAt = candle.time; sig.closedPrice = sig.stopLoss; updated = true; break; }
       }
     }
   }
@@ -863,20 +806,9 @@ function evaluateSignals(candles, pair, tf){
 
 function computeWinRate(signals){
   let w = 0, l = 0, o = 0;
-  for(const s of signals){
-    if(s.status === 'WIN') w++;
-    else if(s.status === 'LOSS') l++;
-    else o++;
-  }
+  for(const s of signals){ if(s.status === 'WIN') w++; else if(s.status === 'LOSS') l++; else o++; }
   const decided = w + l;
-  return {
-    wins: w,
-    losses: l,
-    open: o,
-    total: w + l + o,
-    winRate: decided > 0 ? Math.round((w / decided) * 100) : 0,
-    decided
-  };
+  return { wins: w, losses: l, open: o, total: w + l + o, winRate: decided > 0 ? Math.round((w / decided) * 100) : 0, decided };
 }
 
 async function sbFetch(path, options={}){
@@ -891,10 +823,7 @@ async function getAccounts(){
   const rows = await res.json(); const map = {};
   if(Array.isArray(rows)){
     rows.forEach(x => {
-      map[x.username] = {
-        username: x.username, passwordHash: x.password_hash, status: x.status, fingerprint: x.fingerprint,
-        createdAt: x.created_at ? new Date(x.created_at).getTime() : 0, activatedAt: x.activated_at ? new Date(x.activated_at).getTime() : null
-      };
+      map[x.username] = { username: x.username, passwordHash: x.password_hash, status: x.status, fingerprint: x.fingerprint, createdAt: x.created_at ? new Date(x.created_at).getTime() : 0, activatedAt: x.activated_at ? new Date(x.activated_at).getTime() : null };
     });
   }
   return map;
@@ -902,11 +831,7 @@ async function getAccounts(){
 async function saveAccount(a){
   await sbFetch('/accounts', {
     method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-    body: JSON.stringify({
-      username: a.username, password_hash: a.passwordHash, status: a.status, fingerprint: a.fingerprint,
-      created_at: a.createdAt ? new Date(a.createdAt).toISOString() : new Date().toISOString(),
-      activated_at: a.activatedAt ? new Date(a.activatedAt).toISOString() : null
-    })
+    body: JSON.stringify({ username: a.username, password_hash: a.passwordHash, status: a.status, fingerprint: a.fingerprint, created_at: a.createdAt ? new Date(a.createdAt).toISOString() : new Date().toISOString(), activated_at: a.activatedAt ? new Date(a.activatedAt).toISOString() : null })
   });
 }
 async function deleteAccountDB(u){ await sbFetch(`/accounts?username=eq.${encodeURIComponent(u)}`, { method: 'DELETE' }); }
@@ -1056,7 +981,7 @@ async function adminResetDevice(u){ if(!confirm(`Reset device binding untuk "${u
 async function adminDelete(u){ if(!confirm(`Hapus akun "${u}"?`)) return; try{ await deleteAccountDB(u); await refreshAdminPanel(); }catch(e){ alert(e.message); } }
 
 /* ============================================================================
- * ENGINE ANALISA METAPRO (ZONA & SL/TP TERPISAH PER TIMEFRAME M5 / M15 / H4)
+ * ENGINE
  * ============================================================================ */
 function computeATR(c, p=14){
   const r = new Array(c.length).fill(0);
@@ -1077,21 +1002,14 @@ function detectMarketStructure(candles){
   const recent = candles.slice(-24);
   const firstHalf = recent.slice(0, 12);
   const secondHalf = recent.slice(12);
-
   const h1 = Math.max(...firstHalf.map(x => x.high));
   const l1 = Math.min(...firstHalf.map(x => x.low));
   const h2 = Math.max(...secondHalf.map(x => x.high));
   const l2 = Math.min(...secondHalf.map(x => x.low));
-
   const lastClose = candles[n - 1].close;
   const prevClose = candles[Math.max(0, n - 6)].close;
-
-  if(h2 > h1 && l2 > l1 && lastClose >= l2){
-    return { structure: 'UPTREND', label: 'STRUCTURE UPTREND', bias: 'BULLISH' };
-  }
-  if(h2 < h1 && l2 < l1 && lastClose <= h2){
-    return { structure: 'DOWNTREND', label: 'STRUCTURE DOWNTREND', bias: 'BEARISH' };
-  }
+  if(h2 > h1 && l2 > l1 && lastClose >= l2) return { structure: 'UPTREND', label: 'STRUCTURE UPTREND', bias: 'BULLISH' };
+  if(h2 < h1 && l2 < l1 && lastClose <= h2) return { structure: 'DOWNTREND', label: 'STRUCTURE DOWNTREND', bias: 'BEARISH' };
   if(lastClose > prevClose * 1.001) return { structure: 'UPTREND', label: 'STRUCTURE UPTREND', bias: 'BULLISH' };
   if(lastClose < prevClose * 0.999) return { structure: 'DOWNTREND', label: 'STRUCTURE DOWNTREND', bias: 'BEARISH' };
   return { structure: 'RANGE', label: 'STRUCTURE RANGE', bias: 'NEUTRAL' };
@@ -1101,20 +1019,12 @@ function detectChartPattern(candles, atr){
   if(!Array.isArray(candles) || candles.length < 18) return { pattern: null, bias: null };
   const slice = candles.slice(-30);
   const tol = Math.max(atr * 0.35, 0.0001);
-
-  const highs = [];
-  const lows = [];
+  const highs = [], lows = [];
   for(let i = 1; i < slice.length - 1; i++){
-    if(slice[i].high >= slice[i-1].high && slice[i].high >= slice[i+1].high){
-      highs.push(slice[i].high);
-    }
-    if(slice[i].low <= slice[i-1].low && slice[i].low <= slice[i+1].low){
-      lows.push(slice[i].low);
-    }
+    if(slice[i].high >= slice[i-1].high && slice[i].high >= slice[i+1].high) highs.push(slice[i].high);
+    if(slice[i].low <= slice[i-1].low && slice[i].low <= slice[i+1].low) lows.push(slice[i].low);
   }
-
   const clusterCount = (arr, target) => arr.filter(v => Math.abs(v - target) <= tol).length;
-
   if(highs.length >= 3){
     const lastH = highs[highs.length - 1];
     if(clusterCount(highs, lastH) >= 3) return { pattern: 'Triple Top', bias: 'SELL' };
@@ -1124,16 +1034,13 @@ function detectChartPattern(candles, atr){
     if(clusterCount(lows, lastL) >= 3) return { pattern: 'Triple Bottom', bias: 'BUY' };
   }
   if(highs.length >= 2){
-    const hA = highs[highs.length - 1];
-    const hB = highs[highs.length - 2];
+    const hA = highs[highs.length - 1], hB = highs[highs.length - 2];
     if(Math.abs(hA - hB) <= tol) return { pattern: 'Double Top', bias: 'SELL' };
   }
   if(lows.length >= 2){
-    const lA = lows[lows.length - 1];
-    const lB = lows[lows.length - 2];
+    const lA = lows[lows.length - 1], lB = lows[lows.length - 2];
     if(Math.abs(lA - lB) <= tol) return { pattern: 'Double Bottom', bias: 'BUY' };
   }
-
   return { pattern: null, bias: null };
 }
 
@@ -1144,13 +1051,10 @@ function findZoneForTimeframe(candles, isBuy, atr, tf, dec){
   const zoneMult = tf?.zoneMult ?? 0.65;
   const shiftAtr = tf?.zoneShiftAtr ?? 0.0;
   const bandHeight = Math.max(atr * zoneMult, (dec === 2 ? 2.5 : 0.0015));
-
   if(isBuy){
     let pivotLow = win[0]?.low ?? candles[n - 1].low;
     for(let i = 1; i < win.length - 1; i++){
-      if(win[i].low <= win[i - 1].low && win[i].low <= win[i + 1].low){
-        pivotLow = Math.min(pivotLow, win[i].low);
-      }
+      if(win[i].low <= win[i - 1].low && win[i].low <= win[i + 1].low) pivotLow = Math.min(pivotLow, win[i].low);
     }
     const zLow = normPrice(pivotLow - atr * shiftAtr, dec);
     const zHigh = normPrice(zLow + bandHeight, dec);
@@ -1158,9 +1062,7 @@ function findZoneForTimeframe(candles, isBuy, atr, tf, dec){
   } else {
     let pivotHigh = win[0]?.high ?? candles[n - 1].high;
     for(let i = 1; i < win.length - 1; i++){
-      if(win[i].high >= win[i - 1].high && win[i].high >= win[i + 1].high){
-        pivotHigh = Math.max(pivotHigh, win[i].high);
-      }
+      if(win[i].high >= win[i - 1].high && win[i].high >= win[i + 1].high) pivotHigh = Math.max(pivotHigh, win[i].high);
     }
     const zHigh = normPrice(pivotHigh + atr * shiftAtr, dec);
     const zLow = normPrice(zHigh - bandHeight, dec);
@@ -1171,20 +1073,11 @@ function findZoneForTimeframe(candles, isBuy, atr, tf, dec){
 function runMetaproEngine(R, cfg, pair, tf = null, forcedDir = null, htfCandles = null){
   const emptyLevels = { entry: null, zoneLow: null, zoneHigh: null, swingHigh: null, swingLow: null, stop_loss: null, tp1: null, tp2: null, tp3: null, tp4: null, pips: { sl: 0, tp1: 0, tp2: 0, tp3: 0, tp4: 0 } };
   if(!Array.isArray(R) || R.length < 35){
-    return {
-      mode: 'METAPRO_V2.6.6', tfLabel: tf?.label || '', htfLabel: tf?.htfLabel || 'H1',
-      pair: pair.symbol, price: 0, signal: 'WAIT', direction: null,
-      structure: 'RANGE', structureLabel: 'STRUCTURE RANGE',
-      htfStructure: 'RANGE', htfLabelStr: tf?.htfLabel || 'H1',
-      patternName: '', counterTrendWarning: '', setupText: '', isSopZone: false,
-      confidence: 40, score: 40, levels: emptyLevels
-    };
+    return { mode: 'METAPRO_V2.6.6', tfLabel: tf?.label || '', htfLabel: tf?.htfLabel || 'H1', pair: pair.symbol, price: 0, signal: 'WAIT', direction: null, structure: 'RANGE', structureLabel: 'STRUCTURE RANGE', htfStructure: 'RANGE', htfLabelStr: tf?.htfLabel || 'H1', patternName: '', counterTrendWarning: '', setupText: '', isSopZone: false, confidence: 40, score: 40, levels: emptyLevels };
   }
-
   const n = R.length;
   const dec = pair.decimals || 2;
   const pip = pair.pipSize || 0.1;
-
   const slBufferAtr = tf?.slBufferAtr ?? 0.65;
   const minSlAtr = tf?.minSlAtr ?? 1.10;
   const maxSlAtr = tf?.maxSlAtr ?? 3.50;
@@ -1192,20 +1085,16 @@ function runMetaproEngine(R, cfg, pair, tf = null, forcedDir = null, htfCandles 
   const maxSlPips = tf?.maxSlPips ?? 150;
   const tp1RR = tf?.tp1RR ?? 1.6;
   const tp2RR = tf?.tp2RR ?? 3.0;
-
   const atrArr = computeATR(R, cfg.atrLength);
   const atr = atrArr[n - 1] || (Math.max(...R.slice(-14).map(x => x.high - x.low)) * 0.6) || (pip * minSlPips);
   const price = R[n - 1].close;
-
   const localStruct = detectMarketStructure(R);
   const htfStruct = Array.isArray(htfCandles) && htfCandles.length >= 20 ? detectMarketStructure(htfCandles) : localStruct;
   const htfLabelStr = tf?.htfLabel || 'H1';
   const chartPat = detectChartPattern(R, atr);
-
   const look = R.slice(-Math.min(n, tf?.zoneWin || cfg.swingLookback));
   const swingHigh = normPrice(Math.max(...look.map(x => x.high)), dec);
   const swingLow  = normPrice(Math.min(...look.map(x => x.low)), dec);
-
   const recentBars = R.slice(-8);
   const hasBreakoutUp = recentBars.some((b, idx) => {
     const prevSlice = R.slice(Math.max(0, n - 26), n - 8 + idx);
@@ -1217,22 +1106,14 @@ function runMetaproEngine(R, cfg, pair, tf = null, forcedDir = null, htfCandles 
     if(prevSlice.length === 0) return false;
     return b.close < Math.min(...prevSlice.map(x => x.low));
   });
-
-  const hasDemandSND = recentBars.some(b =>
-    b.close > b.open && ((b.open - b.low) >= (b.high - b.low) * 0.35 || (b.close - b.open) > atr * 0.4)
-  );
-  const hasSupplySND = recentBars.some(b =>
-    b.close < b.open && ((b.high - b.close) >= (b.high - b.low) * 0.35 || (b.open - b.close) > atr * 0.4)
-  );
-
+  const hasDemandSND = recentBars.some(b => b.close > b.open && ((b.open - b.low) >= (b.high - b.low) * 0.35 || (b.close - b.open) > atr * 0.4));
+  const hasSupplySND = recentBars.some(b => b.close < b.open && ((b.high - b.close) >= (b.high - b.low) * 0.35 || (b.open - b.close) > atr * 0.4));
   const midRange = (swingHigh + swingLow) * 0.5;
   const nearSupportSNR = price <= midRange + atr * 0.25 && price >= swingLow - atr * 0.35;
   const nearResistanceSNR = price >= midRange - atr * 0.25 && price <= swingHigh + atr * 0.35;
-
   let dir = 'BUY';
-  if(forcedDir === 'BUY' || forcedDir === 'SELL'){
-    dir = forcedDir;
-  } else {
+  if(forcedDir === 'BUY' || forcedDir === 'SELL'){ dir = forcedDir; }
+  else {
     let bullPts = 0, bearPts = 0;
     if(htfStruct.structure === 'UPTREND') bullPts += 2;
     if(htfStruct.structure === 'DOWNTREND') bearPts += 2;
@@ -1244,47 +1125,35 @@ function runMetaproEngine(R, cfg, pair, tf = null, forcedDir = null, htfCandles 
     if(nearResistanceSNR || hasSupplySND) bearPts += 1;
     if(chartPat.bias === 'BUY') bullPts += 1.5;
     if(chartPat.bias === 'SELL') bearPts += 1.5;
-
     if(bullPts > bearPts) dir = 'BUY';
     else if(bearPts > bullPts) dir = 'SELL';
     else dir = htfStruct.structure === 'DOWNTREND' ? 'SELL' : 'BUY';
   }
-
   const isBuy = dir === 'BUY';
   const againstHtf = isBuy ? htfStruct.structure === 'DOWNTREND' : htfStruct.structure === 'UPTREND';
   const isSmallTf = tf?.interval === '5min' || tf?.interval === '15min';
-
   const hasSnr = isBuy ? nearSupportSNR : nearResistanceSNR;
   const hasBreakout = isBuy ? hasBreakoutUp : hasBreakoutDn;
   const hasSnd = isBuy ? hasDemandSND : hasSupplySND;
   const hasPatternAligned = Boolean(chartPat.pattern && chartPat.bias === dir);
-
   const metaproFactors = [];
   if(hasSnr) metaproFactors.push('Zone SNR');
   if(hasBreakout) metaproFactors.push('Breakout');
   if(hasSnd) metaproFactors.push(isBuy ? 'Demand (SND)' : 'Supply (SND)');
   if(hasPatternAligned) metaproFactors.push(chartPat.pattern);
-
   const isSopZone = metaproFactors.length >= 2;
   const tfCode = tf?.label || 'M15';
   const patternName = chartPat.pattern ? chartPat.pattern.toUpperCase() : '';
-
   const againstLabel = againstHtf && isSmallTf
     ? ` [HIGHRISK SETUP MELAWAN TREND TF BESAR ${htfLabelStr}]`
-    : againstHtf
-    ? ` [Melawan Trend ${htfLabelStr}]`
-    : '';
-
+    : againstHtf ? ` [Melawan Trend ${htfLabelStr}]` : '';
   const setupText = `Metapro (${tfCode}): ${metaproFactors.join(' + ') || 'Menunggu setup valid'}${againstLabel}.`;
-
   const tfZone = findZoneForTimeframe(R, isBuy, atr, tf, dec);
   const zoneLow = tfZone.zoneLow;
   const zoneHigh = tfZone.zoneHigh;
   const entry = normPrice((zoneLow + zoneHigh) * 0.5, dec);
-
   const minSlDist = Math.max(pip * minSlPips, atr * minSlAtr);
   const maxSlDist = Math.max(minSlDist * 1.4, Math.min(pip * maxSlPips, atr * maxSlAtr));
-
   let sl, tp1, tp2;
   if(isBuy){
     const rawSl = zoneLow - atr * slBufferAtr;
@@ -1299,59 +1168,28 @@ function runMetaproEngine(R, cfg, pair, tf = null, forcedDir = null, htfCandles 
     tp1 = normPrice(entry - slDist * tp1RR, dec);
     tp2 = normPrice(entry - slDist * tp2RR, dec);
   }
-
   let conf = 55.0;
-  if(againstHtf) conf -= 14.0;
-  else conf += 10.0;
-
+  if(againstHtf) conf -= 14.0; else conf += 10.0;
   conf += metaproFactors.length * 6.5;
   if(hasPatternAligned) conf += 4.0;
   conf = Number(clamp(conf, 38.0, 94.0).toFixed(1));
-
   const counterTrendWarning = againstHtf
     ? `This ${dir} goes against the ${htfLabelStr} trend (structure ${htfStruct.structure.toLowerCase()}). Higher risk, trade it at your own risk.`
     : '';
-
   let signal = isBuy ? 'BUY' : 'SELL';
-  if(forcedDir === 'AUTO' && againstHtf && !isSopZone){
-    signal = 'WAIT';
-  }
-
+  if(forcedDir === 'AUTO' && againstHtf && !isSopZone){ signal = 'WAIT'; }
   const slPips = Math.max(1, Math.round(Math.abs(entry - sl) / pip));
   const tp1Pips = Math.max(1, Math.round(Math.abs(tp1 - entry) / pip));
   const tp2Pips = Math.max(1, Math.round(Math.abs(tp2 - entry) / pip));
-
   return {
-    mode: 'METAPRO_V2.6.6',
-    tfLabel: tfCode,
-    htfLabel: htfLabelStr,
-    pair: pair.symbol,
-    price,
-    signal,
-    direction: dir,
-    structure: localStruct.structure,
-    structureLabel: localStruct.label,
-    htfStructure: htfStruct.structure,
-    htfLabelStr,
-    patternName,
-    againstHtf,
-    counterTrendWarning,
-    setupText,
-    isSopZone,
-    confidence: conf,
-    score: Math.round(conf),
+    mode: 'METAPRO_V2.6.6', tfLabel: tfCode, htfLabel: htfLabelStr, pair: pair.symbol,
+    price, signal, direction: dir, structure: localStruct.structure, structureLabel: localStruct.label,
+    htfStructure: htfStruct.structure, htfLabelStr, patternName, againstHtf, counterTrendWarning,
+    setupText, isSopZone, confidence: conf, score: Math.round(conf),
     names: metaproFactors.join(' + ') || 'Zon SNR',
     levels: {
-      entry,
-      zoneLow,
-      zoneHigh,
-      swingHigh,
-      swingLow,
-      stop_loss: sl,
-      tp1,
-      tp2,
-      tp3: tp2,
-      tp4: tp2,
+      entry, zoneLow, zoneHigh, swingHigh, swingLow,
+      stop_loss: sl, tp1, tp2, tp3: tp2, tp4: tp2,
       pips: { sl: slPips, tp1: tp1Pips, tp2: tp2Pips, tp3: tp2Pips, tp4: tp2Pips }
     }
   };
@@ -1361,9 +1199,7 @@ function analyzeCandles(candles, mode, pair, tf = null, htfCandles = null){
   return runMetaproEngine(candles, METAPRO_CONFIG, pair, tf, analyseMode, htfCandles);
 }
 
-/* ============================================================================
- * FUNDAMENTAL, CALENDAR, SIGNALS & HISTORY
- * ============================================================================ */
+/* Fundamental & Calendar */
 function isUSEvent(e){ const c = String(e.countryCode || e.country || '').toUpperCase().trim(); return US_COUNTRY_CODES.has(c) || c.includes('UNITED') || c.includes('AMERICA') || c.includes('USA') || c === 'US' || c === 'USD'; }
 function isHighImpact(e){ const i = String(e.importance || e.impact || '').toLowerCase().trim(); return i === 'high' || i === '3' || i === 'red' || i.includes('high'); }
 function getCategory(name){ const t = (name||'').toLowerCase(); if(t.includes('non-farm')||t.includes('nonfarm')||t.includes('nfp')) return 'NFP'; if(t.includes('cpi')||t.includes('consumer price')) return 'CPI'; if(t.includes('ppi')||t.includes('producer price')) return 'PPI'; if(t.includes('pce')) return 'PCE'; if(t.includes('fomc')||t.includes('federal funds')||t.includes('fed funds')) return 'FOMC'; if(t.includes('gdp')) return 'GDP'; if(t.includes('retail sales')) return 'Retail'; if(t.includes('ism')) return 'ISM'; return 'Economic Data'; }
@@ -1408,7 +1244,6 @@ function analyzeFundamental(events){
   const endOfMonth = new Date(now.getFullYear(), now.getMonth()+1, 0, 23, 59, 59, 999);
   let upcomingThisMonth = upcoming.filter(u => u.date <= endOfMonth);
   if(upcomingThisMonth.length === 0 && upcoming.length > 0) upcomingThisMonth = upcoming;
-
   let buyScore = 0, sellScore = 0;
   for(const r of released.slice(0, 15)){
     const sent = classifyRel(r.title, r.actual, r.forecast, r.previous);
@@ -1419,7 +1254,6 @@ function analyzeFundamental(events){
   const netRel = buyScore - sellScore;
   if(netRel > 0 && buyScore >= 2){ fundamentalSignal = 'BUY'; confidence = Math.min(95, 55 + Math.min(40, Math.round(buyScore * 5))); }
   else if(netRel < 0 && sellScore >= 2){ fundamentalSignal = 'SELL'; confidence = Math.min(95, 55 + Math.min(40, Math.round(sellScore * 5))); }
-
   let preBuy = 0, preSell = 0;
   const upcomingWithPred = upcomingThisMonth.map(u => {
     const sent = classifyPre(u.title, u.forecast, u.previous);
@@ -1431,22 +1265,22 @@ function analyzeFundamental(events){
   const netPre = preBuy - preSell;
   if(netPre > 0 && preBuy >= 2){ preSignal = 'BUY'; preConf = Math.min(95, 55 + Math.min(40, Math.round(preBuy * 5))); }
   else if(netPre < 0 && preSell >= 2){ preSignal = 'SELL'; preConf = Math.min(95, 55 + Math.min(40, Math.round(preSell * 5))); }
-
   let effSignal = fundamentalSignal, effConf = confidence, entrySource = 'released';
   if(fundamentalSignal === 'WAIT' && preSignal !== 'WAIT'){ effSignal = preSignal; effConf = preConf; entrySource = 'pre-release'; }
   else if(fundamentalSignal !== 'WAIT' && preSignal === fundamentalSignal){ effConf = Math.min(95, confidence+10); entrySource = 'confirmed'; }
   else if(fundamentalSignal !== 'WAIT' && preSignal !== 'WAIT' && fundamentalSignal !== preSignal){ entrySource = 'released (conflict)'; }
-
   return { mode: 'FUNDAMENTAL', signal: fundamentalSignal, confidence, upcoming: upcomingWithPred, effectiveSignal: effSignal, effectiveConfidence: effConf, entrySource };
 }
 
+/* Fetch */
 const candleCache = new Map();
-const RATE_LIMIT_PACING_MS = 8500;
+const htfFetchTime = new Map();
+const HTF_CACHE_TTL = 10 * 60 * 1000;
+const RATE_LIMIT_PACING_MS = 7600;
 
 async function fetchCandlesTwelveData(pair, interval, outputsize, retryCount = 0){
   const cacheKey = `${pair.symbol}::${interval}::${outputsize}`;
   const url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(pair.symbol)}&interval=${encodeURIComponent(interval)}&outputsize=${encodeURIComponent(outputsize)}&apikey=${encodeURIComponent(apiKey)}`;
-
   try{
     const res = await fetchWithTimeout(url, 20000);
     if(res.status === 429){
@@ -1456,17 +1290,13 @@ async function fetchCandlesTwelveData(pair, interval, outputsize, retryCount = 0
         await new Promise(r => setTimeout(r, waitMs));
         return fetchCandlesTwelveData(pair, interval, outputsize, retryCount + 1);
       }
-      if(candleCache.has(cacheKey)){
-        return candleCache.get(cacheKey);
-      }
+      if(candleCache.has(cacheKey)){ return candleCache.get(cacheKey); }
       throw new Error('HTTP 429 (Rate limit menit Twelve Data tercapai)');
     }
     if(!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
     if(json.status === 'error'){
-      if(String(json.code) === '429' && candleCache.has(cacheKey)){
-        return candleCache.get(cacheKey);
-      }
+      if(String(json.code) === '429' && candleCache.has(cacheKey)){ return candleCache.get(cacheKey); }
       throw new Error(json.message || 'API error');
     }
     if(!Array.isArray(json.values) || json.values.length === 0) throw new Error('Tidak ada data historis.');
@@ -1477,9 +1307,7 @@ async function fetchCandlesTwelveData(pair, interval, outputsize, retryCount = 0
     candleCache.set(cacheKey, parsed);
     return parsed;
   } catch(err){
-    if(candleCache.has(cacheKey)){
-      return candleCache.get(cacheKey);
-    }
+    if(candleCache.has(cacheKey)){ return candleCache.get(cacheKey); }
     throw err;
   }
 }
@@ -1524,18 +1352,24 @@ async function loadSignals(fromAutoRefresh){
 
   let reqCount = 0;
   const paceRequest = async () => {
-    if(reqCount > 0){
-      await new Promise(r => setTimeout(r, RATE_LIMIT_PACING_MS));
-    }
+    if(reqCount > 0){ await new Promise(r => setTimeout(r, RATE_LIMIT_PACING_MS)); }
     reqCount++;
   };
 
   for(const pair of PAIRS){
     for(const iv of ['1h', '1day']){
+      const cacheKey = `${pair.symbol}::${iv}::120`;
+      const lastFetch = htfFetchTime.get(cacheKey) || 0;
+      const cached = candleCache.get(cacheKey);
+      if(cached && (Date.now() - lastFetch) < HTF_CACHE_TTL){
+        allResults[`${pair.symbol}::${iv}`] = { pair, tf: { interval: iv, label: iv.toUpperCase(), type: 'mtf' }, candles: cached };
+        continue;
+      }
       try{
         await paceRequest();
         $('statusMsg').textContent = `Analys Market ${pair.label} ${iv.toUpperCase()}...`;
         const candles = await fetchCandlesTwelveData(pair, iv, 120);
+        htfFetchTime.set(cacheKey, Date.now());
         allResults[`${pair.symbol}::${iv}`] = { pair, tf: { interval: iv, label: iv.toUpperCase(), type: 'mtf' }, candles };
       }catch(e){}
     }
@@ -1577,6 +1411,7 @@ async function loadSignals(fromAutoRefresh){
   updatePriceCards(); updateTicker(); renderResults(); renderHistory(); renderCalendar();
 }
 
+/* Render */
 function formatPrice(val, dec){
   if(!Number.isFinite(val)) return '-';
   return val.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -1593,330 +1428,368 @@ function updatePriceCards(){
       el.textContent = `${pct >= 0 ? '▲' : '▼'} ${Math.abs(pct).toFixed(2)}%`;
     }
   }
-  const btc = allResults['BTC/USD::5min']?.analysis;
-  if(btc && Number.isFinite(btc.price) && btc.price > 0){
-    $('pc-btc').textContent = formatPrice(btc.price, 2);
-    const chg = allResults['BTC/USD::5min']?.candles;
-    if(chg && chg.length > 1 && chg[0].close > 0){
-      const pct = ((chg[chg.length-1].close - chg[0].close) / chg[0].close) * 100;
-      const el = $('pc-btc-pct'); el.className = 'pc-pct ' + (pct >= 0 ? 'up' : 'dn');
-      el.textContent = `${pct >= 0 ? '▲' : '▼'} ${Math.abs(pct).toFixed(2)}%`;
-    }
-  }
 }
 
 function updateTicker(){
-  updateTickerDate();
-  const xau = allResults['XAU/USD::5min']?.analysis; const btc = allResults['BTC/USD::5min']?.analysis;
-  if(xau && Number.isFinite(xau.price) && xau.price > 0){ const t = formatPrice(xau.price, 2); $('t-xau').textContent = t; $('t-xau2').textContent = t; }
-  if(btc && Number.isFinite(btc.price) && btc.price > 0){ const t = formatPrice(btc.price, 2); $('t-btc').textContent = t; $('t-btc2').textContent = t; }
-  const pick = (arr) => {
-    for(const r of arr){
-      const s = r.analysis?.signal;
-      if(s && s !== 'WAIT') return s;
-    }
-    return arr[0]?.analysis?.direction || 'WAIT';
-  };
-  const xauSig = pick(Object.values(allResults).filter(r => r.pair?.symbol === 'XAU/USD' && r.analysis));
-  const btcSig = pick(Object.values(allResults).filter(r => r.pair?.symbol === 'BTC/USD' && r.analysis));
-  $('t-sig-xau').textContent = xauSig; $('t-sig-xau2').textContent = xauSig; $('t-sig-btc').textContent = btcSig; $('t-sig-btc2').textContent = btcSig;
-  [['t-sig-xau', xauSig], ['t-sig-xau2', xauSig], ['t-sig-btc', btcSig], ['t-sig-btc2', btcSig]].forEach(([id, s]) => { const el = $(id); if(!el) return; el.className = (s.includes('BUY') ? 't-up' : s.includes('SELL') ? 't-dn' : 't-val'); });
+  const xau = allResults['XAU/USD::5min']?.analysis;
+  const sigXau = xau?.signal || '-';
+  const priceXau = xau ? formatPrice(xau.price, 2) : '-';
+  if($('t-xau')) $('t-xau').textContent = priceXau;
+  if($('t-xau2')) $('t-xau2').textContent = priceXau;
+  const sigClass = sigXau.includes('BUY') ? 't-up' : sigXau.includes('SELL') ? 't-dn' : 't-val';
+  const s1 = $('t-sig-xau'); if(s1){ s1.textContent = sigXau; s1.className = sigClass; }
+  const s2 = $('t-sig-xau2'); if(s2){ s2.textContent = sigXau; s2.className = sigClass; }
 }
 
-function setPairFilter(p){ pairFilter = p; document.querySelectorAll('[data-pair]').forEach(b => b.classList.toggle('active', b.dataset.pair === p)); renderResults(); renderHistory(); }
-function setTfFilter(t){ tfFilter = t; document.querySelectorAll('[data-tf]').forEach(b => b.classList.toggle('active', b.dataset.tf === t)); renderResults(); renderHistory(); }
+function updateClock(){
+  const now = new Date();
+  const time = now.toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  if($('t-clock')) $('t-clock').textContent = time;
+  if($('t-clock2')) $('t-clock2').textContent = time;
+}
 
 function renderResults(){
-  const grid = $('resultsGrid'); grid.innerHTML = '';
-  const entries = Object.entries(allResults).filter(([k, r]) => {
-    if(!r || !r.pair || !r.tf || r.tf.type === 'mtf') return false;
-    if(pairFilter !== 'all' && r.pair.symbol !== pairFilter) return false;
-    if(tfFilter !== 'all' && r.tf.type !== tfFilter) return false;
+  const grid = $('resultsGrid');
+  if(!grid) return;
+  const filtered = Object.entries(allResults).filter(([key, r]) => {
+    if(!r || r.tf?.type === 'mtf' || !r.analysis) return false;
+    if(pairFilter !== 'all' && r.pair?.symbol !== pairFilter) return false;
+    if(tfFilter !== 'all' && r.tf?.type !== tfFilter) return false;
     return true;
   });
-
-  entries.forEach(([k, r]) => {
-    const card = document.createElement('div'); card.className = 'sig-card';
-    if(r.error){
-      card.innerHTML = `<div class="sc-head"><div><div class="sc-pair">${r.pair.label}</div><div class="sc-tf">${r.tf.label}</div></div><div class="sc-badge wait">ERR</div></div><div class="sc-wait">${r.error}</div>`;
-      grid.appendChild(card); return;
-    }
-
-    const a = r.analysis, L = a.levels, P = L.pips || {};
-    const dir = a.direction || 'BUY';
-    const zoneCls = dir === 'BUY' ? 'buy' : 'sell';
-    const zoneTitle = `${dir} ZONE (${r.tf.label})`;
-
-    const structCls = a.structure === 'UPTREND' ? 'up' : a.structure === 'DOWNTREND' ? 'dn' : 'rg';
-    const sigBadgeCls = a.signal === 'BUY' ? 'buy' : a.signal === 'SELL' ? 'sell' : 'wait';
-
-    const conf = clamp(Number(a.confidence) || 45, 0, 100);
-    const confColor = conf >= 70 ? 'var(--green)' : conf >= 55 ? 'var(--amber)' : 'var(--red)';
-
-    const currentPriceStr = (Number.isFinite(a.price) && a.price > 0)
-      ? formatPrice(a.price, r.pair.decimals)
-      : '-';
-
-    const patternHTML = a.patternName
-      ? `<div class="sc-pattern-tag">PATTERN: ${a.patternName}</div>`
-      : '';
-
-    const warnHTML = a.counterTrendWarning
-      ? `<div class="sc-warn">${a.counterTrendWarning}</div>`
-      : '';
-
-    const zHi = (Number.isFinite(L.zoneLow) && Number.isFinite(L.zoneHigh)) ? Math.max(L.zoneLow, L.zoneHigh) : NaN;
-    const zLo = (Number.isFinite(L.zoneLow) && Number.isFinite(L.zoneHigh)) ? Math.min(L.zoneLow, L.zoneHigh) : NaN;
-
-    const zoneRangeStr = (Number.isFinite(zLo) && Number.isFinite(zHi))
-      ? `${formatPrice(zLo, r.pair.decimals)} - ${formatPrice(zHi, r.pair.decimals)}`
-      : '-';
-
-    card.innerHTML = `
-      <div class="sc-head">
-        <div>
-          <div class="sc-pair">METAPRO · ${r.pair.symbol}</div>
-          <div class="sc-tf">Chart ${r.tf.label} · ${dir}</div>
+  if(filtered.length === 0){
+    grid.innerHTML = '<div class="sc-wait" style="padding:20px;text-align:center;">Menunggu data analisa...</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(([key, r]) => {
+    const a = r.analysis;
+    const L = a.levels || {};
+    const isBuy = a.signal?.includes('BUY');
+    const isSell = a.signal?.includes('SELL');
+    const dirClass = isBuy ? 'buy' : isSell ? 'sell' : 'wait';
+    const dec = r.pair?.decimals || 2;
+    const structClass = a.structure === 'UPTREND' ? 'up' : a.structure === 'DOWNTREND' ? 'dn' : 'rg';
+    let html = `
+      <div class="sig-card">
+        <div class="sc-head">
+          <div>
+            <div class="sc-pair">${r.pair?.label || '-'}</div>
+            <div class="sc-tf">${r.tf?.label || '-'} · ${a.htfLabelStr || ''}</div>
+          </div>
+          <div class="sc-pills">
+            <span class="sc-struct ${structClass}">${a.structureLabel || 'RANGE'}</span>
+            <span class="sc-badge ${dirClass}">${a.signal || 'WAIT'}</span>
+          </div>
         </div>
-        <div class="sc-pills">
-          <span class="sc-struct ${structCls}">${a.structureLabel}</span>
-          <span class="sc-badge ${sigBadgeCls}">${a.signal}</span>
+        <div class="sc-live-price">
+          <span class="sc-live-lbl">LIVE PRICE</span>
+          <span class="sc-live-val">${formatPrice(a.price, dec)}</span>
         </div>
-      </div>
-
-      <div class="sc-live-price">
-        <span class="sc-live-lbl">HARGA SAAT INI</span>
-        <span class="sc-live-val">${currentPriceStr}</span>
-      </div>
-
-      ${patternHTML}
-      ${warnHTML}
-
+    `;
+    if(a.patternName){ html += `<div class="sc-pattern-tag">${a.patternName}</div>`; }
+    if(a.counterTrendWarning){ html += `<div class="sc-warn">⚠ ${a.counterTrendWarning}</div>`; }
+    const conf = a.confidence || 0;
+    const confColor = conf >= 75 ? 'var(--green)' : conf >= 55 ? 'var(--amber)' : 'var(--red)';
+    html += `
       <div class="sc-conf-bar">
-        <div class="sc-conf-row">
-          <span class="sc-conf-lbl">Confidence</span>
-          <span style="font-weight:700;color:${confColor}">${conf.toFixed(1)}%</span>
+        <div class="sc-conf-row"><span class="sc-conf-lbl">CONFIDENCE</span><span style="color:${confColor};font-weight:700;">${conf}%</span></div>
+        <div class="sc-conf-track"><div class="sc-conf-fill" style="width:${conf}%;background:${confColor};color:${confColor};"></div></div>
+      </div>
+    `;
+    if(a.signal === 'BUY' || a.signal === 'SELL'){
+      html += `
+        <div class="sc-zone-box ${dirClass}">
+          <div class="sc-zone-lbl">ZONA ENTRY</div>
+          <div class="sc-zone-val">${formatPrice(L.zoneLow, dec)} - ${formatPrice(L.zoneHigh, dec)}</div>
         </div>
-        <div class="sc-conf-track"><div class="sc-conf-fill" style="width:${conf}%;background:${confColor}"></div></div>
-      </div>
-
-      <div class="sc-zone-box ${zoneCls}">
-        <div class="sc-zone-lbl">${zoneTitle}</div>
-        <div class="sc-zone-val">${zoneRangeStr}</div>
-      </div>
-
-      <div class="sc-setup-box">${a.setupText || ''}</div>
-
-      <div class="sc-levels">
-        <div class="sc-lvl sl"><span>STOPLOSS (${P.sl}p)</span><b>${formatPrice(L.stop_loss, r.pair.decimals)}</b></div>
-        <div class="sc-lvl tp"><span>TP1 (${P.tp1}p)</span><b>${formatPrice(L.tp1, r.pair.decimals)}</b></div>
-        <div class="sc-lvl tp"><span>TP2 (${P.tp2}p)</span><b>${formatPrice(L.tp2, r.pair.decimals)}</b></div>
-      </div>`;
-    grid.appendChild(card);
-  });
-
-  if(entries.length === 0) grid.innerHTML = `<div class="sc-wait">Tidak ada data yang cocok dengan filter.</div>`;
-
-  renderFundamental();
-}
-
-function renderFundamental(){
-  const sec = $('fundamentalSection'); if(!fundamentalResult){ sec.innerHTML = ''; return; } const f = fundamentalResult;
-  if(f.error){ sec.innerHTML = `<div class="fund-card"><div class="fund-dir-label">FUNDAMENTAL</div><div style="color:var(--red);font-size:12px;">${f.error}</div></div>`; return; }
-  const dirClass = f.effectiveSignal?.includes('BUY') ? 'buy' : f.effectiveSignal?.includes('SELL') ? 'sell' : 'wait';
-  const nextEv = f.upcoming && f.upcoming.length > 0 ? f.upcoming[0] : null;
-  let nextHTML = '';
-  if(nextEv){
-    const biasText = nextEv.preSent === 'BUY' ? 'Bearish USD' : nextEv.preSent === 'SELL' ? 'Bullish USD' : 'Neutral USD';
-    const xauText = nextEv.preSent === 'BUY' ? 'Buy' : nextEv.preSent === 'SELL' ? 'Sell' : 'Wait';
-    nextHTML = `<div class="fund-next"><div class="fund-next-title">NEXT HIGH-IMPACT</div><div class="fund-next-name">${nextEv.title}</div><div class="fund-next-time">${nextEv.timeStr}</div><div class="fund-countdown" id="nextEvCD">-</div><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;"><span class="fund-ev-badge ${nextEv.preSent?.toLowerCase() || 'wait'}">${biasText}</span><span class="fund-ev-badge ${nextEv.preSent?.toLowerCase() || 'wait'}">XAU ${xauText}</span></div></div>`;
-  } else { nextHTML = `<div class="fund-next"><div class="fund-next-title">NEXT</div><div class="fund-next-name">Tidak ada event dalam waktu dekat.</div></div>`; }
-  sec.innerHTML = `<div class="fund-card"><div class="fund-hero"><div class="fund-dir"><div class="fund-dir-label">METAPRO PRIORITY</div><div class="fund-dir-title">XAUUSD DIRECTION</div><div class="fund-dir-val ${dirClass}">${f.effectiveSignal || 'WAIT'}</div><div style="font-family:var(--font-m);font-size:8px;color:var(--muted);margin-top:6px;">${f.entrySource} · conf ${f.effectiveConfidence || 0}%</div></div>${nextHTML}</div></div>`;
-  if(nextEv) startNextEventCountdown(nextEv.date);
-}
-
-function renderCalendar(){
-  const sec = $('calendarList'); if(!fundamentalResult || !fundamentalResult.upcoming){ sec.innerHTML = '<div class="sc-wait">Belum ada data kalender.</div>'; return; }
-  const f = fundamentalResult;
-  if(f.upcoming.length === 0){ sec.innerHTML = '<div class="sc-wait">Tidak ada event dalam waktu dekat.</div>'; return; }
-  sec.innerHTML = f.upcoming.map(ev => {
-    const d = new Date(ev.date); const day = String(d.getDate()).padStart(2,'0'); const mo = d.toLocaleDateString('id-ID',{month:'short'}).toUpperCase();
-    const cls = ev.preSent?.toLowerCase() || 'wait'; const txt = ev.preSent === 'BUY' ? 'XAU BUY' : ev.preSent === 'SELL' ? 'XAU SELL' : 'WAIT';
-    return `<div class="fund-event ${cls}" style="margin-bottom:8px;"><div class="fund-ev-date">${day}<span>${mo}</span></div><div class="fund-ev-body"><div class="fund-ev-name">${ev.title}</div><div class="fund-ev-meta"><span class="fund-ev-badge ${cls}">${txt}</span><span class="fund-ev-badge wait">${ev.category || 'Data'}</span></div></div></div>`;
+        <div class="sc-setup-box">${a.setupText || ''}</div>
+        <div class="sc-levels">
+          <div class="sc-lvl"><span>ENTRY</span><b>${formatPrice(L.entry, dec)}</b></div>
+          <div class="sc-lvl sl"><span>SL</span><b>${formatPrice(L.stop_loss, dec)}</b></div>
+          <div class="sc-lvl tp"><span>TP1</span><b>${formatPrice(L.tp1, dec)}</b></div>
+        </div>
+        <div class="sc-levels" style="margin-top:6px;">
+          <div class="sc-lvl tp"><span>TP2</span><b>${formatPrice(L.tp2, dec)}</b></div>
+          <div class="sc-lvl"><span>PIPS SL</span><b>${L.pips?.sl || 0}</b></div>
+          <div class="sc-lvl tp"><span>PIPS TP</span><b>${L.pips?.tp1 || 0}</b></div>
+        </div>
+      `;
+    } else {
+      html += `<div class="sc-zone-box wait"><div class="sc-zone-lbl">STATUS</div><div class="sc-zone-val" style="font-size:12px;">Menunggu konfirmasi</div></div>`;
+      html += `<div class="sc-setup-box">${a.setupText || ''}</div>`;
+    }
+    html += '</div>';
+    return html;
   }).join('');
 }
 
-function startNextEventCountdown(dateStr){
-  if(nextEventTimerInterval){ clearInterval(nextEventTimerInterval); nextEventTimerInterval = null; }
-  const el = $('nextEvCD'); if(!el) return;
-  const target = new Date(dateStr).getTime();
-  if(!Number.isFinite(target)) return;
-  function update(){
-    const diff = target - Date.now();
-    if(diff <= 0){ el.textContent = 'RILIS'; el.style.color = 'var(--red)'; clearInterval(nextEventTimerInterval); nextEventTimerInterval = null; return; }
-    const days = Math.floor(diff/86400000); const hrs = Math.floor((diff%86400000)/3600000); const min = Math.floor((diff%3600000)/60000); const sec = Math.floor((diff%60000)/1000);
-    let s = ''; if(days > 0) s += days + 'd '; s += `${String(hrs).padStart(2,'0')}:${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
-    el.textContent = s;
-  }
-  update(); nextEventTimerInterval = setInterval(update, 1000);
-}
-
 function renderHistory(){
-  resetHistoryIfNewDay();
-  updateHistoryDateBanner();
-  const sec = $('historySection'); if(!sec) return;
-  const hist = loadHistory(); const today = getTodayKey(); const todayHist = hist[today] || {}; const all = [];
-  for(const [k, arr] of Object.entries(todayHist)){
-    if(!Array.isArray(arr)) continue;
-    const [pSym, interval] = k.split('::'); if(!pSym || !interval) continue;
-    const pair = PAIRS.find(p => p.symbol === pSym); const tf = TIMEFRAMES.find(t => t.interval === interval); if(!pair || !tf) continue;
-    if(pairFilter !== 'all' && pSym !== pairFilter) continue; if(tfFilter !== 'all' && tf.type !== tfFilter) continue;
-    arr.forEach(s => all.push(s));
+  const section = $('historySection');
+  if(!section) return;
+  const { hist, today } = getTodayHistory();
+  const dayData = hist[today] || {};
+  const allSigs = [];
+  for(const [key, sigs] of Object.entries(dayData)){
+    if(Array.isArray(sigs)){ sigs.forEach(s => allSigs.push(s)); }
   }
-  if(all.length === 0){
-    sec.innerHTML = `
-      <div class="hist-summary">
-        <div class="hist-stat win"><b>0</b><small>TP HIT</small></div>
-        <div class="hist-stat loss"><b>0</b><small>SL HIT</small></div>
-        <div class="hist-stat rate"><b style="color:var(--blue2);">0</b><small>OPEN</small></div>
-      </div>
-      <div class="hist-card" style="text-align:center;padding:16px;"><div style="font-family:var(--font-m);font-size:10px;color:var(--muted);">Belum ada signal hari ini.</div></div>`;
+  if(allSigs.length === 0){
+    section.innerHTML = '<div class="hist-card" style="text-align:center;padding:24px;color:var(--muted);">Belum ada signal hari ini</div>';
     return;
   }
-  const wr = computeWinRate(all);
-  const grouped = {}; all.forEach(s => { const key = `${s.pair}::${s.tfInterval}`; if(!grouped[key]) grouped[key] = []; grouped[key].push(s); });
-  let groupHTML = '';
-  for(const [key, sigs] of Object.entries(grouped)){
-    sigs.sort((a,b) => b.timestamp - a.timestamp);
-    const gwr = computeWinRate(sigs);
-    const pair = PAIRS.find(p => p.symbol === sigs[0].pair);
-    const tf = TIMEFRAMES.find(t => t.interval === sigs[0].tfInterval);
-    if(!pair || !tf) continue;
-    const cardsHTML = sigs.slice(0, 5).map(s => {
-      const time = new Date(s.timestamp).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
-      const bcls = s.direction === 'BUY' ? 'buy' : 'sell';
-      const stsCls = s.status === 'WIN' ? 'win' : s.status === 'LOSS' ? 'loss' : 'open';
-      const stsTxt = s.status === 'WIN' ? 'TP HIT' : s.status === 'LOSS' ? 'SL HIT' : 'OPEN';
-      return `<div class="hist-card"><div class="hi-top"><span class="hi-badge ${bcls}">${s.direction}</span><span class="hi-pair">${pair.label} · ${tf.label}</span><span class="hi-status ${stsCls}">${stsTxt}</span></div><div class="hi-levels"><div class="hi-lvl"><span>ENTRY</span><b>${formatPrice(s.entry, pair.decimals)}</b></div><div class="hi-lvl"><span>SL</span><b style="color:var(--red);">${formatPrice(s.stopLoss, pair.decimals)}</b></div><div class="hi-lvl"><span>TP1</span><b style="color:var(--green);">${formatPrice(s.tp1, pair.decimals)}</b></div><div class="hi-lvl"><span>TP2</span><b style="color:var(--green);">${formatPrice(s.tp2, pair.decimals)}</b></div></div><div class="hi-time">${time} WIB</div></div>`;
-    }).join('');
-    groupHTML += `<div style="margin-bottom:12px;"><div style="font-family:var(--font-m);font-size:9px;letter-spacing:2px;color:var(--blue2);margin-bottom:6px;">${pair.label} · ${tf.label} · TP:${gwr.wins} · SL:${gwr.losses} · OPEN:${gwr.open}</div>${cardsHTML}</div>`;
-  }
-  sec.innerHTML = `
+  const stats = computeWinRate(allSigs);
+  let html = `
     <div class="hist-summary">
-      <div class="hist-stat win"><b>${wr.wins}</b><small>TP HIT</small></div>
-      <div class="hist-stat loss"><b>${wr.losses}</b><small>SL HIT</small></div>
-      <div class="hist-stat rate"><b style="color:var(--blue2);">${wr.open}</b><small>OPEN (${wr.winRate}% WR)</small></div>
-    </div>${groupHTML}`;
+      <div class="hist-stat win"><b>${stats.wins}</b><small>TP HIT</small></div>
+      <div class="hist-stat loss"><b>${stats.losses}</b><small>SL HIT</small></div>
+      <div class="hist-stat"><b>${stats.winRate}%</b><small>WIN RATE</small></div>
+    </div>
+  `;
+  allSigs.sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
+  for(const sig of allSigs){
+    const statusClass = sig.status === 'WIN' ? 'win' : sig.status === 'LOSS' ? 'loss' : 'open';
+    const statusText = sig.status === 'WIN' ? 'TP HIT' : sig.status === 'LOSS' ? 'SL HIT' : 'OPEN';
+    const dirClass = sig.direction === 'BUY' ? 'buy' : 'sell';
+    const timeStr = new Date(sig.timestamp).toLocaleTimeString('id-ID', {hour:'2-digit',minute:'2-digit',hour12:false});
+    html += `
+      <div class="hist-card">
+        <div class="hi-top">
+          <span class="hi-badge ${dirClass}">${sig.direction}</span>
+          <span class="hi-pair">${sig.pairLabel} · ${sig.tfLabel}</span>
+          <span class="hi-status ${statusClass}">${statusText}</span>
+        </div>
+        <div class="hi-levels">
+          <div class="hi-lvl"><span>ENTRY</span><b>${formatPrice(sig.entry, 2)}</b></div>
+          <div class="hi-lvl"><span>SL</span><b style="color:var(--red);">${formatPrice(sig.stopLoss, 2)}</b></div>
+          <div class="hi-lvl"><span>TP1</span><b style="color:var(--green);">${formatPrice(sig.tp1, 2)}</b></div>
+          <div class="hi-lvl"><span>TP2</span><b style="color:var(--green);">${formatPrice(sig.tp2, 2)}</b></div>
+        </div>
+        <div class="hi-time">${timeStr} WIB</div>
+      </div>
+    `;
+  }
+  section.innerHTML = html;
 }
+
+function renderCalendar(){
+  const fundEl = $('fundamentalSection');
+  const calEl = $('calendarList');
+  if(!fundEl || !calEl) return;
+  if(!fundamentalResult || fundamentalResult.error){
+    fundEl.innerHTML = '<div class="info-card"><p style="color:var(--muted);">Gagal memuat data fundamental.</p></div>';
+    calEl.innerHTML = '';
+    return;
+  }
+  const fr = fundamentalResult;
+  const sigClass = fr.effectiveSignal === 'BUY' ? 'buy' : fr.effectiveSignal === 'SELL' ? 'sell' : 'wait';
+  let fundHtml = `
+    <div class="fund-card">
+      <div class="fund-hero">
+        <div>
+          <div class="fund-dir-label">FUNDAMENTAL BIAS</div>
+          <div class="fund-dir-title">${fr.entrySource || '-'}</div>
+          <div class="fund-dir-val ${sigClass}">${fr.effectiveSignal || 'WAIT'}</div>
+          <div style="font-family:var(--font-m);font-size:10px;color:var(--muted);margin-top:4px;">Confidence: ${fr.effectiveConfidence || 0}%</div>
+        </div>
+        <div class="fund-next">
+          <div class="fund-next-title">NEXT EVENT</div>
+          <div class="fund-next-name">${fr.upcoming?.[0]?.title || 'Tidak ada event mendatang'}</div>
+          <div class="fund-next-time">${fr.upcoming?.[0]?.timeStr || '-'}</div>
+          <div class="fund-countdown" id="fundCountdown">${fr.upcoming?.[0] ? 'menghitung...' : '-'}</div>
+        </div>
+      </div>
+    </div>
+  `;
+  fundEl.innerHTML = fundHtml;
+  let calHtml = '';
+  if(fr.upcoming && fr.upcoming.length > 0){
+    for(const ev of fr.upcoming.slice(0, 8)){
+      const d = ev.date;
+      const day = String(d.getDate()).padStart(2,'0');
+      const mon = d.toLocaleDateString('id-ID', {month:'short'});
+      const preClass = ev.preSent === 'BUY' ? 'buy' : ev.preSent === 'SELL' ? 'sell' : '';
+      calHtml += `
+        <div class="fund-event" style="margin-bottom:8px;">
+          <div class="fund-ev-date">${day}<span>${mon}</span></div>
+          <div style="flex:1;">
+            <div class="fund-ev-name">${ev.title}</div>
+            <div class="fund-ev-meta">
+              <span class="fund-ev-badge">${ev.category || 'Data'}</span>
+              <span class="fund-ev-badge">F: ${ev.forecast}</span>
+              <span class="fund-ev-badge">P: ${ev.previous}</span>
+              ${ev.preSent !== 'NEUTRAL' ? `<span class="fund-ev-badge ${preClass}">${ev.preSent}</span>` : ''}
+            </div>
+            <div class="fund-ev-meta" style="margin-top:4px;">
+              <span style="font-family:var(--font-m);font-size:9px;color:var(--muted);">${ev.timeStr}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  } else {
+    calHtml = '<div class="info-card"><p style="color:var(--muted);">Tidak ada event US high impact dalam 30 hari ke depan.</p></div>';
+  }
+  calEl.innerHTML = calHtml;
+  if(nextEventTimerInterval) clearInterval(nextEventTimerInterval);
+  if(fr.upcoming?.[0]){
+    nextEventTimerInterval = setInterval(() => {
+      const el = $('fundCountdown');
+      if(!el) return;
+      const diff = fr.upcoming[0].date - Date.now();
+      if(diff <= 0){ el.textContent = 'RELEASED'; return; }
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      el.textContent = `${h}h ${m}m ${s}s`;
+    }, 1000);
+  }
+}
+
+/* ============================================================================
+ * TRADINGVIEW CHART — DIPERBESAR PENUH (autosize + reinit saat tab aktif)
+ * ============================================================================ */
+let tvWidgetXau = null;
+let tvRendered = false;
+
+function initCharts(forceRecreate = false){
+  const xauEl = $('tv_chart_xau');
+  if(!xauEl) return;
+
+  // Jika container sudah punya iframe dan bukan force recreate, cukup resize
+  if(!forceRecreate && xauEl.querySelector('iframe')){
+    return;
+  }
+
+  if(typeof TradingView === 'undefined'){
+    setTimeout(() => initCharts(forceRecreate), 500);
+    return;
+  }
+
+  // Kosongkan container agar widget baru bisa render penuh
+  xauEl.innerHTML = '';
+
+  try{
+    tvWidgetXau = new TradingView.widget({
+      autosize: true,                 // <— AUTO-FILL 100% container
+      symbol: 'OANDA:XAUUSD',
+      interval: '15',
+      timezone: 'Asia/Jakarta',
+      theme: 'dark',
+      style: '1',
+      locale: 'id',
+      toolbar_bg: '#0a0f1a',
+      enable_publishing: false,
+      allow_symbol_change: false,
+      hide_side_toolbar: false,
+      withdateranges: true,
+      save_image: false,
+      details: false,
+      container_id: 'tv_chart_xau'
+    });
+    tvRendered = true;
+  }catch(e){
+    console.warn('TradingView widget error:', e);
+  }
+}
+
+// Recreate widget setiap kali tab chart dibuka (viewport sudah benar, tinggi penuh)
+const _origGoPage = goPage;
+goPage = function(pageId){
+  _origGoPage(pageId);
+  if(pageId === 'pageChart'){
+    // Delay kecil agar layout selesai dulu
+    setTimeout(() => initCharts(true), 60);
+  }
+};
+
+// Re-init saat viewport berubah (rotate/zoom)
+let _resizeTO = null;
+window.addEventListener('resize', () => {
+  if(!$('pageChart')?.classList.contains('active')) return;
+  clearTimeout(_resizeTO);
+  _resizeTO = setTimeout(() => initCharts(true), 350);
+});
 
 function calcRisk(){
-  const bal = Math.max(0, parseFloat($('calcBal').value) || 0);
-  const risk = Math.max(0, parseFloat($('calcRisk').value) || 0);
-  const sl = Math.max(0.1, parseFloat($('calcSL').value) || 1);
+  const bal = num($('calcBal').value, 0);
+  const risk = num($('calcRisk').value, 1);
+  const sl = num($('calcSL').value, 0);
+  if(bal <= 0 || risk <= 0 || sl <= 0){
+    $('calcResultRisk').textContent = '$0.00';
+    $('calcResultLot').textContent = '0.00';
+    return;
+  }
   const riskMoney = bal * (risk / 100);
-  const lotSize = riskMoney / (sl * 10);
+  const lot = riskMoney / (sl * 10);
+  const lotRounded = Math.floor(lot * 100) / 100;
   $('calcResultRisk').textContent = '$' + riskMoney.toFixed(2);
-  $('calcResultLot').textContent = lotSize.toFixed(2);
+  $('calcResultLot').textContent = lotRounded.toFixed(2);
 }
 
-let _chartsLoaded = false;
-function initCharts(){
-  if(_chartsLoaded) return;
-  _chartsLoaded = true;
-  const loadTV = (containerId, symbol) => {
-    const container = document.getElementById(containerId);
-    if(!container) return;
-    container.innerHTML = '';
-    const wrap = document.createElement('div');
-    wrap.className = 'tradingview-widget-container';
-    wrap.style.cssText = 'height:100%;width:100%;';
-    const widget = document.createElement('div');
-    widget.className = 'tradingview-widget-container__widget';
-    widget.style.cssText = 'height:100%;width:100%;';
-    wrap.appendChild(widget);
-    const script = document.createElement('script');
-    script.type = 'text/javascript';
-    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
-    script.async = true;
-    script.textContent = JSON.stringify({
-      autosize: true, symbol, interval: "15", timezone: "Asia/Jakarta",
-      theme: "dark", style: "1", locale: "id", enable_publishing: false,
-      backgroundColor: "rgba(15, 21, 34, 1)", gridColor: "rgba(59, 130, 246, 0.1)",
-      hide_side_toolbar: true, allow_symbol_change: true, calendar: false
-    });
-    wrap.appendChild(script);
-    container.appendChild(wrap);
-  };
-  loadTV('tv_chart_xau', 'OANDA:XAUUSD');
-  loadTV('tv_chart_btc', 'BINANCE:BTCUSDT');
-}
-
-function startAutoRefresh(){
-  stopAutoRefresh();
-  refreshCountdown = REFRESH_INTERVAL;
-  autoRefreshInterval = setInterval(() => {
-    if(isFetching) return;
-    refreshCountdown -= 1000;
-    if(refreshCountdown <= 0){ refreshCountdown = REFRESH_INTERVAL; loadSignals(true); }
-  }, 1000);
-}
-function stopAutoRefresh(){
-  if(autoRefreshInterval){ clearInterval(autoRefreshInterval); autoRefreshInterval = null; }
-  if(countdownInterval){ clearInterval(countdownInterval); countdownInterval = null; }
-}
 function resetCountdown(){ refreshCountdown = REFRESH_INTERVAL; }
 
-function startClock(){
-  if(clockInterval) clearInterval(clockInterval);
-  const tick = () => {
-    const now = new Date();
-    const pad = n => String(n).padStart(2,'0');
-    const t = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-    if($('t-clock')) $('t-clock').textContent = t;
-    if($('t-clock2')) $('t-clock2').textContent = t;
-    if($('histClockWIB')) $('histClockWIB').textContent = t + ' WIB';
-
-    const todayKey = getTodayKey();
-    if(activeDayKey && activeDayKey !== todayKey){
-      resetHistoryIfNewDay();
-      updateTickerDate();
+function startAutoRefresh(){
+  if(autoRefreshInterval) clearInterval(autoRefreshInterval);
+  resetCountdown();
+  autoRefreshInterval = setInterval(() => {
+    refreshCountdown -= 1000;
+    if(refreshCountdown <= 0){
+      resetCountdown();
+      if(!isFetching) loadSignals(true);
+    }
+  }, 1000);
+  if(!clockInterval){
+    clockInterval = setInterval(() => {
+      updateClock();
       updateHistoryDateBanner();
-      renderHistory();
-    }
-  };
-  tick();
-  clockInterval = setInterval(tick, 1000);
+    }, 1000);
+    updateClock();
+  }
 }
 
-async function boot(){
-  startClock();
-  updateTickerDate();
-  updateHistoryDateBanner();
-  cleanupHistory();
-  calcRisk();
-  try {
-    const session = await lockGet(SESSION_KEY);
-    if(session && session.username){
-      if(session.username === 'ADMIN'){
+function stopAutoRefresh(){
+  if(autoRefreshInterval){ clearInterval(autoRefreshInterval); autoRefreshInterval = null; }
+  if(clockInterval){ clearInterval(clockInterval); clockInterval = null; }
+}
+
+function setPairFilter(p){
+  pairFilter = p;
+  document.querySelectorAll('.filter-pill[data-pair]').forEach(b => {
+    b.classList.toggle('active', b.dataset.pair === p);
+  });
+  renderResults();
+}
+
+function setTfFilter(t){
+  tfFilter = t;
+  document.querySelectorAll('.filter-pill[data-tf]').forEach(b => {
+    b.classList.toggle('active', b.dataset.tf === t);
+  });
+  renderResults();
+}
+
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter'){
+    if(e.target.id === 'loginUsername' || e.target.id === 'loginPassword'){ doLogin(); }
+    else if(e.target.id === 'regPasswordConfirm'){ doRegister(); }
+  }
+});
+
+(async function restoreSession(){
+  try{
+    const sess = await lockGet(SESSION_KEY);
+    if(sess && sess.username){
+      if(sess.isAdmin && sess.username === 'ADMIN'){
         currentUser = 'ADMIN'; isAdmin = true;
-        showDashboard(); loadSignals(false); startAutoRefresh(); return;
+        showDashboard(); loadSignals(false); startAutoRefresh();
+        return;
       }
-      try {
-        const accs = await getAccounts();
-        const acc = accs[session.username];
-        if(acc && acc.status === 'active'){
-          currentUser = session.username; isAdmin = false;
-          deviceFingerprint = session.fingerprint || '';
-          showDashboard(); loadSignals(false); startAutoRefresh(); return;
-        }
-      } catch(e){}
+      currentUser = sess.username;
+      deviceFingerprint = sess.fingerprint || '';
+      isAdmin = false;
+      showDashboard(); loadSignals(false); startAutoRefresh();
     }
-  } catch(e){}
-  showLogin();
-}
-
-if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-else boot();
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
