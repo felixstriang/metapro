@@ -1616,7 +1616,7 @@ function renderCalendar(){
               <span class="fund-ev-badge">${ev.category || 'Data'}</span>
               <span class="fund-ev-badge">F: ${ev.forecast}</span>
               <span class="fund-ev-badge">P: ${ev.previous}</span>
-              ${ev.preSent !== 'NEUTRAL' ? `<span class="fund-ev-badge ${preClass}">${ev.preSent}</span>` : ''}
+              ${ev.preSent !== 'NEUTRAL' ? `<span class="fund-ev-badge ${preClass}">XAU ${ev.preSent}</span>` : ''}
             </div>
             <div class="fund-ev-meta" style="margin-top:4px;">
               <span style="font-family:var(--font-m);font-size:9px;color:var(--muted);">${ev.timeStr}</span>
