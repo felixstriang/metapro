@@ -1252,8 +1252,8 @@ function analyzeFundamental(events){
   }
   let fundamentalSignal = 'WAIT', confidence = 0;
   const netRel = buyScore - sellScore;
-  if(netRel > 0 && buyScore >= 2){ fundamentalSignal = 'BUY'; confidence = Math.min(95, 55 + Math.min(40, Math.round(buyScore * 5))); }
-  else if(netRel < 0 && sellScore >= 2){ fundamentalSignal = 'SELL'; confidence = Math.min(95, 55 + Math.min(40, Math.round(sellScore * 5))); }
+  if(netRel > 0 && buyScore >= 2){ fundamentalSignal = 'BUY XAU'; confidence = Math.min(95, 55 + Math.min(40, Math.round(buyScore * 5))); }
+  else if(netRel < 0 && sellScore >= 2){ fundamentalSignal = 'SELL XAU'; confidence = Math.min(95, 55 + Math.min(40, Math.round(sellScore * 5))); }
   let preBuy = 0, preSell = 0;
   const upcomingWithPred = upcomingThisMonth.map(u => {
     const sent = classifyPre(u.title, u.forecast, u.previous);
